@@ -189,3 +189,43 @@ th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--
 th { font-size: .82rem; color: var(--muted); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+
+
+/* ===== Mobile ===== */
+html { -webkit-text-size-adjust: 100%; }
+@media (max-width: 700px) {
+  main { padding: .75rem .75rem calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+  .panel { padding: 1rem; }
+  .layout-two, .stack { gap: .75rem; }
+
+  .topbar { padding: 0 .75rem .7rem; }
+  .topbar h1 { width: 100%; font-size: 1.1rem; padding: .7rem 0 .2rem; }
+  .month-switch { width: 100%; justify-content: space-between; }
+  #month-label { flex: 1; min-width: 0; }
+
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 0; flex-wrap: nowrap;
+    background: var(--deep); border-top: 1px solid rgba(255, 255, 255, .15);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .tab { flex: 1; text-align: center; font-size: .8rem; padding: .85rem .15rem .8rem; border-bottom: 0; border-top: 3px solid transparent; }
+  .tab.is-active { border-top-color: var(--accent); }
+
+  input[type="text"], input[type="search"], input[type="number"], input[type="date"], input[type="time"], textarea, select { font-size: 16px; min-height: 44px; }
+  .btn { min-height: 44px; }
+  .btn.danger { min-height: 36px; }
+
+  .daybar { gap: .75rem; }
+  .daynav { width: 100%; }
+  .daynav input { flex: 1; min-width: 0; }
+  .check-row { padding: .9rem; }
+  .check-row input { width: 1.4rem; height: 1.4rem; }
+  .habit-row { grid-template-columns: 1fr 90px; }
+  .habit-row .btn { grid-column: 1 / -1; }
+  .bar-row { grid-template-columns: 1fr auto; row-gap: .25rem; }
+  .bar-label { order: 1; }
+  .bar-meta { order: 2; }
+  .bar-track { order: 3; grid-column: 1 / -1; }
+  .x-btn { width: 2.4rem; height: 2.4rem; }
+}
