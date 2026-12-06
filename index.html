@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily habits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Daily habits</h1>
+
+    <div class="month-switch" role="group" aria-label="Month shown">
+      <button type="button" id="month-prev" aria-label="Previous month">&#8249;</button>
+      <span id="month-label" aria-live="polite"></span>
+      <button type="button" id="month-next" aria-label="Next month">&#8250;</button>
+      <button type="button" id="month-today" class="month-today" hidden>Today</button>
+    </div>
+
+    <nav class="tabs">
+      <button type="button" class="tab is-active" data-view="day">Day</button>
+      <button type="button" class="tab" data-view="history">History</button>
+      <button type="button" class="tab" data-view="stats">Month stats</button>
+      <button type="button" class="tab" data-view="sleep">Sleep</button>
+      <button type="button" class="tab" data-view="habits">Habits</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- DAY ENTRY -->
+    <section id="view-day" class="view">
+      <div class="panel daybar">
+        <div class="daynav">
+          <button type="button" class="btn icon" id="d-prev" aria-label="Previous day">&#8249;</button>
+          <input type="date" id="d-date" aria-label="Day">
+          <button type="button" class="btn icon" id="d-next" aria-label="Next day">&#8250;</button>
+        </div>
+        <div class="day-summary">
+          <div><span class="big" id="d-points">0</span><span class="cap">points</span></div>
+          <div><span class="big" id="d-sleep">–</span><span class="cap">sleep</span></div>
+          <span id="d-saved" class="ok" role="status"></span>
+        </div>
+      </div>
+
+      <div class="layout-two">
+        <div class="panel">
+          <h2>Habits done</h2>
+          <ul id="d-habits" class="check-list"></ul>
+        </div>
+
+        <div class="stack">
+          <div class="panel">
+            <h2>Sleep</h2>
+            <div class="row two">
+              <label class="field">Went to bed (night before)
+                <input type="time" id="d-bed">
+              </label>
+              <label class="field">Woke up
+                <input type="time" id="d-wake">
+              </label>
+            </div>
+            <p id="d-sleep-note" class="hint"></p>
+          </div>
+
+          <div class="panel">
+            <h2>Meals</h2>
+            <form id="meal-form" class="meal-form" novalidate>
+              <select id="m-type" aria-label="Meal type">
+                <option>Breakfast</option>
+                <option>Lunch</option>
+                <option>Dinner</option>
+                <option>Snack</option>
+              </select>
+              <input type="text" id="m-text" placeholder="What did you eat?" maxlength="120" autocomplete="off" aria-label="What did you eat?">
+              <button type="submit" class="btn primary">Add</button>
+            </form>
+            <ul id="d-meals" class="plain-list"></ul>
+          </div>
+
+          <div class="panel">
+            <h2>Note</h2>
+            <textarea id="d-note" rows="3" placeholder="Optional note about the day…"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="view-history" class="view" hidden>
+      <div class="layout-two">
+        <div class="panel">
+          <h2>Days</h2>
+          <ul id="h-days" class="pick-list"></ul>
+        </div>
+        <div class="panel" id="h-detail"></div>
+      </div>
+
+      <div class="panel export-panel">
+        <h2>Export and backup</h2>
+        <p class="hint" id="export-hint"></p>
+        <div class="actions">
+          <button type="button" class="btn primary" id="btn-csv">Month as CSV</button>
+          <button type="button" class="btn" id="btn-json">Month as JSON</button>
+        </div>
+        <hr>
+        <p class="hint">Full backup of every month and habit. Import adds what is missing and keeps what you already have.</p>
+        <div class="actions">
+          <button type="button" class="btn" id="btn-backup">Export all data</button>
+          <button type="button" class="btn" id="btn-import">Import backup</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+        <p id="export-status" class="ok" role="status"></p>
+      </div>
+    </section>
+
+    <!-- MONTH STATS -->
+    <section id="view-stats" class="view" hidden>
+      <div class="overview-grid">
+        <div class="panel stat stat-hero">
+          <div class="num" id="st-total">0</div>
+          <div class="stat-label" id="st-total-label">points</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="st-days">0</div>
+          <div class="stat-label">days logged</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="st-avg">0</div>
+          <div class="stat-label">average per logged day</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="st-best">–</div>
+          <div class="stat-label" id="st-best-label">best day</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Points per day</h2>
+        <div class="chart-scroll"><div id="chart-points"></div></div>
+        <p class="hint">Tap a bar to open that day. The best day is highlighted.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Habits this month</h2>
+        <div id="st-habits"></div>
+      </div>
+    </section>
+
+    <!-- SLEEP -->
+    <section id="view-sleep" class="view" hidden>
+      <div class="overview-grid four">
+        <div class="panel stat stat-hero">
+          <div class="num" id="sl-avg">–</div>
+          <div class="stat-label">average sleep per night</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="sl-max">–</div>
+          <div class="stat-label">longest</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="sl-min">–</div>
+          <div class="stat-label">shortest</div>
+        </div>
+        <div class="panel stat">
+          <div class="num" id="sl-count">0</div>
+          <div class="stat-label">nights logged</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Sleep hours per day</h2>
+        <div class="chart-scroll"><div id="chart-sleep"></div></div>
+      </div>
+
+      <div class="panel">
+        <h2>Nights</h2>
+        <div id="sl-table" class="table-scroll"></div>
+      </div>
+    </section>
+
+    <!-- HABITS -->
+    <section id="view-habits" class="view" hidden>
+      <div class="panel form-panel">
+        <h2>Habits and points</h2>
+        <form id="habit-form" class="habit-form" novalidate>
+          <input type="text" id="n-name" placeholder="Habit name" maxlength="50" autocomplete="off" aria-label="Habit name">
+          <input type="number" id="n-points" placeholder="Points" step="1" min="-999" max="999" aria-label="Points">
+          <button type="submit" class="btn primary">Add habit</button>
+        </form>
+        <p id="habit-error" class="error" role="alert"></p>
+        <ul id="h-list" class="plain-list"></ul>
+        <p class="hint">Changing points or deleting a habit never changes days you already logged. Use a negative number for habits you want to discourage.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
